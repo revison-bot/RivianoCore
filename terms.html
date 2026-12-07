@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Условия использования - Riviano Core</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080a0f;
+      --surface: rgba(17, 21, 31, 0.72);
+      --surface-hover: rgba(22, 27, 40, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(88, 101, 242, 0.42);
+      --accent: #5865F2;
+      --accent-light: #818cf8;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-body: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: rgba(88, 101, 242, 0.35);
+      color: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-body);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 520px;
+      background: radial-gradient(ellipse at center, rgba(88, 101, 242, 0.2) 0%, rgba(129, 140, 248, 0.05) 45%, transparent 75%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .nav-pills a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-pills a.active {
+      background: rgba(88, 101, 242, 0.22);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.35);
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+      animation: fadeUp 0.5s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-light);
+      background: rgba(88, 101, 242, 0.12);
+      border: 1px solid rgba(88, 101, 242, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 15%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.styled-list {
+      list-style: none;
+      margin: 12px 0 14px;
+      display: grid;
+      gap: 9px;
+    }
+
+    ul.styled-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    ul.styled-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    ol.styled-ordered {
+      list-style: none;
+      counter-reset: step-counter;
+      margin: 12px 0 6px;
+      display: grid;
+      gap: 10px;
+    }
+
+    ol.styled-ordered li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 34px;
+      font-size: 0.95rem;
+    }
+
+    ol.styled-ordered li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    a.inline-link {
+      color: var(--accent-light);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.35);
+      transition: color 0.2s ease, border-color 0.2s ease;
+      word-break: break-all;
+    }
+
+    a.inline-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 18px; }
+      .container { padding: 32px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Riviano Core</span>
+      </div>
+      <nav class="nav-pills">
+        <a href="terms" class="active">Условия использования</a>
+        <a href="privacy">Конфиденциальность</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="badge">Дата обновления: 7 декабря 2026 года</div>
+      <h1>Условия использования Riviano Core</h1>
+    </div>
+
+    <section class="card">
+      <h2>1. Общие положения</h2>
+      <p>Riviano Core (RivianoBot) - независимое Discord-приложение, разработанное для управления игровой семьёй Riviano в GTA 5 RolePlay на проекте Nova RP.</p>
+      <p>Приложение предназначено преимущественно для использования на Discord-серверах семьи Riviano и связанных с ней игровых сообществ.</p>
+      <p>Оператор приложения - владелец проекта Riviano Core.</p>
+      <p>Использование приложения означает согласие пользователя с настоящими условиями и Политикой конфиденциальности.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Функциональность приложения</h2>
+      <p>Riviano Core предоставляет инструменты автоматизации управления игровым сообществом.</p>
+      <p>Основные функции:</p>
+      <ul class="styled-list">
+        <li>Приём, хранение и рассмотрение заявок на вступление в семью.</li>
+        <li>Управление участниками, ролями и составом.</li>
+        <li>Система предупреждений и внутриигрового чёрного списка.</li>
+        <li>Учёт игровых ников и статиков Nova RP.</li>
+        <li>Учёт внутриигровых балансов, долгов, премий и выплат.</li>
+        <li>Система мероприятий, отчётов и семейных заданий.</li>
+        <li>Система баллов и прогресса академии.</li>
+        <li>Учёт активности в голосовых каналах.</li>
+        <li>Создание и управление приватными голосовыми комнатами.</li>
+        <li>Уведомления о днях рождения.</li>
+        <li>Система серверных журналов и уведомлений.</li>
+        <li>Уведомления о публичных Twitch-трансляциях настроенных каналов.</li>
+      </ul>
+      <p>Набор доступных функций зависит от настроек Discord-сервера и разрешений пользователя.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Правила использования</h2>
+      <p>Пользователь обязуется:</p>
+      <ol class="styled-ordered">
+        <li>Не использовать приложение для нарушения правил Discord.</li>
+        <li>Не пытаться получить несанкционированный доступ к данным или функциям приложения.</li>
+        <li>Не использовать приложение для спама, мошенничества или иных злоупотреблений.</li>
+        <li>Предоставлять достоверную информацию при заполнении заявок и отчётов.</li>
+        <li>Не передавать через приложение пароли, токены, паспортные данные и сведения банковских карт.</li>
+        <li>Не использовать функции приложения для нарушения прав других пользователей.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>4. Игровые данные и внутриигровые операции</h2>
+      <p>Сведения о балансах, долгах, премиях, выплатах и других финансовых показателях относятся к внутреннему учёту игровой семьи и игровой экономики Nova RP.</p>
+      <p>Riviano Core не является банковской организацией, платёжной системой или сервисом реальных денежных переводов.</p>
+      <p>Указанные суммы не являются подтверждением реальных финансовых обязательств.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Персональные данные</h2>
+      <p>При использовании функций приложения могут обрабатываться Discord ID, имена пользователей, игровые ники, статики, сведения из заявок, информация об активности и другие данные, необходимые для работы приложения.</p>
+      <p>Подробные сведения об их обработке, хранении, удалении и защите представлены в Политике конфиденциальности Riviano Core.</p>
+    </section>
+
+    <section class="card">
+      <h2>6. Доступность и обновления</h2>
+      <p>Владелец приложения вправе обновлять, изменять, добавлять или временно отключать функциональность Riviano Core.</p>
+      <p>Непрерывная и бесперебойная работа приложения не гарантируется. Возможны технические перерывы, связанные с обслуживанием, работой Discord, хостинга или сторонних сервисов.</p>
+    </section>
+
+    <section class="card">
+      <h2>7. Ограничение ответственности</h2>
+      <p>Riviano Core является независимым пользовательским проектом.</p>
+      <p>Приложение не является официальным продуктом Discord, GTA5RP или Nova RP, не принадлежит указанным платформам и не представляет их интересы.</p>
+      <p>Владелец не гарантирует абсолютную точность пользовательских данных и результатов автоматизированного учёта.</p>
+      <p>Ограничения ответственности применяются только в пределах, допускаемых действующим законодательством.</p>
+    </section>
+
+    <section class="card">
+      <h2>8. Изменения условий</h2>
+      <p>Настоящие условия могут обновляться при изменении функциональности приложения или порядка его использования.</p>
+      <p>Актуальная редакция публикуется по публичной ссылке.</p>
+    </section>
+
+    <section class="card">
+      <h2>9. Контактная информация</h2>
+      <p>По вопросам использования Riviano Core, сообщениям о нарушениях и другим обращениям:</p>
+      <p>Контакт владельца: [Discord: revison].</p>
+      <p>Политика конфиденциальности: <a href="https://vladboda888-dev.github.io/RivianoCore/privacy" class="inline-link">https://vladboda888-dev.github.io/RivianoCore/privacy</a>.</p>
+    </section>
+
+    <footer class="footer">
+      Riviano Core (RivianoBot)
+    </footer>
+  </main>
+
+</body>
+</html>
